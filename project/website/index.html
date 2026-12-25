@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Multilingual college fee query assistant powered by a RAG-ready interface.">
+  <title>FeeAssist — College Fee Query Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="FeeAssist home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>Fee<span class="brand-light">Assist</span><small>STUDENT FINANCE HELP</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="chat"><span class="nav-icon">▤</span> Ask assistant</button>
+        <button class="nav-item" data-view="fees"><span class="nav-icon">₹</span> Fee information</button>
+        <button class="nav-item" data-view="documents"><span class="nav-icon">▧</span> Documents <span class="nav-count" id="docCount">0</span></button>
+        <button class="nav-item" data-view="admin"><span class="nav-icon">⌘</span> Admin dashboard</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">✦</div>
+          <strong>Need a hand?</strong>
+          <p>Ask the assistant about fees, deadlines, scholarships and more.</p>
+          <button class="text-button" data-view="chat">Start a conversation ↗</button>
+        </div>
+        <div class="profile">
+          <div class="avatar">GV</div>
+          <div><strong>Student portal</strong><small>Demo workspace</small></div>
+          <button class="more-button" title="Profile options">•••</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Ask assistant</strong></div>
+        <div class="top-actions">
+          <span class="secure-pill"><i></i> Secure student help</span>
+          <button class="icon-button" title="Notifications">♧</button>
+          <div class="top-avatar">GV</div>
+        </div>
+      </header>
+
+      <section class="view active" id="view-chat">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow"><span class="sparkle">✦</span> YOUR CAMPUS FINANCE GUIDE</div>
+            <h1>Good day. What can I<br><em>help you figure out?</em></h1>
+            <p class="intro">Get clear answers to your college fee questions, backed by official documents.</p>
+          </div>
+          <div class="welcome-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+            <div class="art-card"><span>₹</span><b>Fees, made<br>simple.</b><small>YOUR FINANCE COMPANION</small></div>
+            <div class="art-dot dot-one"></div><div class="art-dot dot-two"></div>
+          </div>
+        </div>
+        <div class="chat-layout">
+          <div class="chat-panel">
+            <div class="chat-header">
+              <div class="assistant-identity"><div class="assistant-avatar">✦</div><div><strong>FeeAssist AI</strong><small><i class="online-dot"></i> Ready to help</small></div></div>
+              <div class="chat-header-right"><label for="languageSelect">RESPONSE LANGUAGE</label><select id="languageSelect"><option value="en">English</option><option value="te">తెలుగు (Telugu)</option><option value="hi">हिन्दी (Hindi)</option></select><button class="icon-button" id="clearChat" title="Clear conversation">↻</button></div>
+            </div>
+            <div class="messages" id="messages" aria-live="polite">
+              <div class="date-divider"><span>TODAY</span></div>
+              <div class="message-row assistant-row">
+                <div class="mini-avatar">✦</div>
+                <div class="message-content"><div class="message-author">FeeAssist <span>09:41 AM</span></div><div class="bubble">Hello! I'm your college fee assistant. I can help with tuition fees, examination charges, hostel payments, scholarships, due dates and refund policies. What would you like to know?</div><div class="source-note"><span class="source-check">✓</span> Answers are designed to use verified college documents.</div></div>
+              </div>
+            </div>
+            <div class="suggestion-area">
+              <span class="suggestion-label">TRY ASKING</span>
+              <div class="suggestions">
+                <button class="suggestion" data-question="What is the tuition fee?">Tuition fee <span>↗</span></button>
+                <button class="suggestion" data-question="When is the last date to pay fees?">Payment deadline <span>↗</span></button>
+                <button class="suggestion" data-question="Are scholarships available?">Scholarships <span>↗</span></button>
+                <button class="suggestion" data-question="What is the hostel fee?">Hostel fee <span>↗</span></button>
+              </div>
+            </div>
+            <form class="composer" id="chatForm">
+              <textarea id="userInput" rows="1" placeholder="Ask anything about your college fees..." aria-label="Your question"></textarea>
+              <div class="composer-bottom"><span><span class="keyboard-icon">↵</span> Enter to send · Shift + Enter for a new line</span><button class="send-button" type="submit">Send <span>↑</span></button></div>
+            </form>
+            <p class="disclaimer">FeeAssist can make mistakes. Verify important payment details with the college accounts office.</p>
+          </div>
+          <aside class="right-rail">
+            <div class="rail-card">
+              <div class="rail-heading"><span>✧</span> What I can help with</div>
+              <div class="help-topic"><div class="topic-icon purple">₹</div><div><strong>Fee structure</strong><small>Tuition, exam & other charges</small></div></div>
+              <div class="help-topic"><div class="topic-icon orange">◷</div><div><strong>Payment dates</strong><small>Deadlines & late payment rules</small></div></div>
+              <div class="help-topic"><div class="topic-icon green">◇</div><div><strong>Scholarships</strong><small>Eligibility & application process</small></div></div>
+              <div class="help-topic"><div class="topic-icon blue">↩</div><div><strong>Refund policies</strong><small>Cancellation & refund guidance</small></div></div>
+            </div>
+            <div class="rail-tip"><div class="tip-star">✦</div><strong>Answers with context</strong><p>The RAG workflow retrieves relevant passages from uploaded fee documents before generating a response.</p><a href="#" data-view="documents">Explore documents →</a></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-fees">
+        <div class="page-heading"><div class="eyebrow">STUDENT FINANCE</div><h1>Fee information</h1><p>Explore common fee categories. Values shown here are sample placeholders for the demo.</p></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon purple">₹</span><small>FEE CATEGORIES</small><strong>04</strong><p>Common student charges</p></article>
+          <article class="stat-card"><span class="stat-icon orange">◷</span><small>PAYMENT STATUS</small><strong>Check portal</strong><p>Confirm your personal dues</p></article>
+          <article class="stat-card"><span class="stat-icon green">◇</span><small>SUPPORT</small><strong>Available</strong><p>Ask about scholarships</p></article>
+        </div>
+        <div class="section-title"><div><h2>Fee categories</h2><p>Ask the assistant for details from official notices.</p></div><button class="outline-button" data-view="chat">Ask a question ↗</button></div>
+        <div class="fee-grid">
+          <article class="fee-card"><div class="fee-icon purple">▤</div><h3>Tuition fee</h3><p>Academic programme and semester-related charges.</p><span>Ask about tuition →</span></article>
+          <article class="fee-card"><div class="fee-icon orange">▦</div><h3>Examination fee</h3><p>Exam registration, evaluation and related charges.</p><span>Ask about exams →</span></article>
+          <article class="fee-card"><div class="fee-icon blue">⌂</div><h3>Hostel fee</h3><p>Accommodation, mess and hostel-related payments.</p><span>Ask about hostel →</span></article>
+          <article class="fee-card"><div class="fee-icon green">◇</div><h3>Scholarships & refunds</h3><p>Financial assistance, eligibility and refund guidance.</p><span>Explore policies →</span></article>
+        </div>
+        <div class="notice-box"><span>ⓘ</span><div><strong>Important</strong><p>This starter website does not contain your institution's actual fee schedule. Upload approved documents in the admin area and connect the Python RAG backend before using it for real fee decisions.</p></div></div>
+      </section>
+
+      <section class="view" id="view-documents">
+        <div class="page-heading"><div class="eyebrow">KNOWLEDGE BASE</div><h1>Document library</h1><p>Manage the source material used by the assistant to answer fee-related questions.</p></div>
+        <div class="upload-zone" id="dropZone"><div class="upload-symbol">↑</div><h3>Upload college documents</h3><p>Drag and drop PDF, TXT or DOCX files here, or browse your device.</p><label class="primary-button" for="fileInput">Browse files</label><input type="file" id="fileInput" accept=".pdf,.txt,.doc,.docx" multiple><small>Demo upload only · Maximum 10 MB per file</small></div>
+        <div class="section-title"><div><h2>Uploaded documents</h2><p id="documentSummary">No documents uploaded yet.</p></div><span class="file-count" id="fileCount">0 FILES</span></div>
+        <div class="document-list" id="documentList"><div class="empty-state"><div>▧</div><strong>Your knowledge base is empty</strong><p>Upload official fee structures, circulars or policy documents to get started.</p></div></div>
+      </section>
+
+      <section class="view" id="view-admin">
+        <div class="page-heading"><div class="eyebrow">ADMINISTRATION</div><h1>Admin dashboard</h1><p>A simple overview of the FeeAssist demo workspace.</p></div>
+        <div class="admin-banner"><div><span class="admin-tag">ADMIN WORKSPACE</span><h2>Keep information accurate<br>and up to date.</h2><p>Maintain official fee documents so students can get reliable answers.</p><button class="white-button" data-view="documents">Manage documents ↗</button></div><div class="banner-symbol">✦</div></div>
+        <div class="stats-grid admin-stats">
+          <article class="stat-card"><span class="stat-icon purple">▧</span><small>KNOWLEDGE FILES</small><strong id="adminDocCount">0</strong><p>Uploaded in this browser</p></article>
+          <article class="stat-card"><span class="stat-icon orange">☷</span><small>CHAT MESSAGES</small><strong id="messageCount">1</strong><p>Current demo session</p></article>
+          <article class="stat-card"><span class="stat-icon green">●</span><small>SYSTEM STATUS</small><strong>Frontend demo</strong><p>Backend not connected</p></article>
+        </div>
+        <div class="section-title"><div><h2>Project modules</h2><p>Implementation areas in this starter project.</p></div></div>
+        <div class="module-list">
+          <div><b>01</b><span><strong>User authentication</strong><small>Login and session management — backend integration required</small></span><em class="status-pending">Planned</em></div>
+          <div><b>02</b><span><strong>Chat interface</strong><small>Responsive student chatbot UI</small></span><em class="status-ready">UI ready</em></div>
+          <div><b>03</b><span><strong>Document processing</strong><small>Document upload interface — extraction requires backend</small></span><em class="status-pending">Connect backend</em></div>
+          <div><b>04</b><span><strong>Multilingual NLP</strong><small>English, Telugu and Hindi language selection</small></span><em class="status-ready">UI ready</em></div>
+          <div><b>05</b><span><strong>Embeddings & vector store</strong><small>Sentence Transformers with FAISS or ChromaDB</small></span><em class="status-pending">Connect backend</em></div>
+          <div><b>06</b><span><strong>RAG pipeline</strong><small>Retriever, context builder and LLM response</small></span><em class="status-pending">Connect backend</em></div>
+          <div><b>07</b><span><strong>Multilingual responses</strong><small>Generate answers in the selected language</small></span><em class="status-pending">Connect backend</em></div>
+          <div><b>08</b><span><strong>Admin & feedback</strong><small>Document management overview</small></span><em class="status-ready">Starter UI</em></div>
+        </div>
+      </section>
+      <footer class="footer"><span>© 2026 FeeAssist · College Fee Query Assistant</span><span>Built for accessible student support <b>✦</b></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
